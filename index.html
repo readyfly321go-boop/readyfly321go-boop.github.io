@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全國醫院病床規模整合監控中心｜全台22縣市跨區即時戰情面板</title>
+  <meta name="theme-color" content="#0f172a" />
+  <title>全國醫院病床規模監控中心｜全台22縣市跨區即時戰情面板</title>
   <meta name="description" content="整合衛福部醫院評鑑公開數據，提供全台22縣市醫院總病床、急性一般床、重症加護(ICU)與洗腎床即時跨區視覺化查詢。" />
+  <link rel="canonical" href="https://readyfly321go-boop.github.io/" />
+  <link rel="manifest" href="manifest.webmanifest" />
 
   <!-- 網站小圖示（解決 Threads 個人檔案連結清單與瀏覽器分頁圖示） -->
   <link rel="icon" type="image/png" href="https://readyfly321go-boop.github.io/favicon.png" />
@@ -26,14 +29,31 @@
   <meta name="twitter:description" content="全台22縣市醫院病床規模與醫療資源即時跨區視覺化查詢。" />
   <meta name="twitter:image" content="https://readyfly321go-boop.github.io/og-image.png" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "全國醫院病床規模監控中心",
+    "url": "https://readyfly321go-boop.github.io/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-Hant-TW",
+    "description": "整合衛福部醫院評鑑公開數據，提供全台22縣市醫院總病床、急性一般床、重症加護(ICU)與洗腎床即時跨區視覺化查詢。",
+    "isBasedOn": "https://openinfo.mohw.gov.tw/"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-  <script src="hospitals-data.js" onerror="console.warn('找不到 hospitals-data.js，將改用 Worker')"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="preload" href="hospitals-data.js" as="script" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <script defer src="hospitals-data.js" onerror="console.warn('找不到 hospitals-data.js，將改用 Worker')"></script>
 
   <style>
     :root {
@@ -56,22 +76,46 @@
     .fade-up { animation: fade-up 0.4s ease-out both; }
     .bar-fill { transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .gauge-arc { transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hospital-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 360px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none; }
+      .bar-fill, .gauge-arc { transition: none; }
+      .animate-spin { animation: none !important; }
+    }
   </style>
 </head>
 <body>
   <div id="root">
-    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #0f766e; font-weight: 700;">
-      正在啟動全國醫院病床規模監控中心…
+    <div class="med-grid min-h-screen bg-slate-50 text-slate-800">
+      <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-lg">
+        <div class="mx-auto flex max-w-[1800px] items-center justify-between px-4 py-4">
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight sm:text-2xl">全國醫院病床規模監控中心</h1>
+            <p class="mt-0.5 text-xs text-slate-300">正在載入全台 22 縣市醫院病床資料…</p>
+          </div>
+        </div>
+      </header>
+      <main class="mx-auto max-w-[1800px] space-y-5 px-4 py-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+          <div class="h-[118px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+          <div class="h-[118px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+          <div class="h-[118px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+          <div class="h-[118px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+        </div>
+      </main>
     </div>
   </div>
 
   <script type="text/babel">
-    const { useCallback, useEffect, useMemo, useRef, useState } = React;
+    const { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } = React;
 
     const SvgBase = ({ className = "h-4 w-4", style, strokeWidth = 2, children }) => (
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
-        className={className} style={style}>
+        aria-hidden="true" className={className} style={style}>
         {children}
       </svg>
     );
@@ -135,8 +179,8 @@
     const MOHW_PORTAL_URL = "https://openinfo.mohw.gov.tw/";
     const SPONSOR_AD_URL = "https://uplcm.com/4/12128613";
     /* ★ 每次更新網站請修改這兩行 ★ */
-    const SITE_VERSION = "v1.0.0";
-    const SITE_UPDATED = "2026-11-20";
+    const SITE_VERSION = "v1.1.0";
+    const SITE_UPDATED = "2026-11-26";
 
     // 統一將「臺」標準化為「台」，避免與衛福部回傳的「臺北市／臺中市／臺南市／臺東縣」比對落空
     const normCounty = (str) => String(str || "").trim().replace(/臺/g, "台");
@@ -263,14 +307,20 @@
       const c = 2 * Math.PI * r;
       const clamped = Math.min(100, Math.max(0, percent));
       return (
-        <div className="relative shrink-0" style={{ width: size, height: size }} title="佔目前勾選縣市總床數比例">
-          <svg width={size} height={size} className="-rotate-90">
+        <div
+          role="img"
+          aria-label={`佔目前勾選縣市總床數比例 ${percent.toFixed(1)}%`}
+          className="relative shrink-0"
+          style={{ width: size, height: size }}
+          title="佔目前勾選縣市總床數比例"
+        >
+          <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
             <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth={stroke} />
             <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - clamped / 100)} className="gauge-arc" />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+          <div className="absolute inset-0 flex flex-col items-center justify-center leading-none" aria-hidden="true">
             <span className="text-sm font-extrabold tabular-nums text-slate-900">{percent.toFixed(1)}%</span>
-            <span className="mt-0.5 text-[9px] font-medium text-slate-400">佔比</span>
+            <span className="mt-0.5 text-[9px] font-semibold text-slate-600">佔比</span>
           </div>
         </div>
       );
@@ -282,7 +332,7 @@
       const specialRatio = h.totalBeds > 0 ? Math.round((h.specialTotal / h.totalBeds) * 100) : 0;
 
       return (
-        <article style={{ animationDelay: `${Math.min(index, 20) * 20}ms` }} className={`fade-up relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg ${tier.tint} ${tier.border}`}>
+        <article style={{ animationDelay: `${Math.min(index, 20) * 20}ms` }} className={`hospital-card fade-up relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg ${tier.tint} ${tier.border}`}>
           <Cross className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rotate-12 text-slate-900 opacity-[0.03]" strokeWidth={3} />
           <header className="mb-3 flex items-start justify-between gap-2">
             <div className="min-w-0">
@@ -292,27 +342,27 @@
                 </span>
                 {h.level && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">{h.level}</span>}
                 {h.emergencyLevel && (
-                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${h.emergencyLevel === "重度級" ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600"}`}>
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${h.emergencyLevel === "重度級" ? "bg-rose-100 text-rose-800" : "bg-slate-100 text-slate-700"}`}>
                     急救{h.emergencyLevel}
                   </span>
                 )}
               </div>
               <h3 className="mt-1.5 line-clamp-1 text-lg font-extrabold leading-tight text-slate-900" title={h.name}>{h.shortName}</h3>
-              <p className="mt-0.5 truncate text-[11px] text-slate-400" title={h.name}>{h.name}</p>
+              <p className="mt-0.5 truncate text-[11px] text-slate-600" title={h.name}>{h.name}</p>
             </div>
             <ShareRing percent={share} color={tier.hex} />
           </header>
 
           <div className="mb-3 flex items-baseline justify-between rounded-xl bg-slate-900 px-3.5 py-2.5 text-white">
             <div>
-              <div className="text-[10px] font-semibold tracking-wider text-slate-400">衛福部登記總病床</div>
+              <div className="text-[10px] font-semibold tracking-wider text-slate-300">衛福部登記總病床</div>
               <div className="mt-0.5 text-[11px] text-teal-300">
                 {h.totalBeds > 0 ? `一般 ${h.generalTotal} · 特殊 ${h.specialTotal} (${specialRatio}%)` : "門診／分院區（未設住院床）"}
               </div>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="font-mono text-3xl font-black tabular-nums text-white">{h.totalBeds.toLocaleString()}</span>
-              <span className="text-xs text-slate-400">床</span>
+              <span className="text-xs text-slate-300">床</span>
             </div>
           </div>
 
@@ -323,12 +373,12 @@
               return (
                 <div key={m.key}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5 font-medium text-slate-600">
-                      <span className="h-2 w-2 rounded-full" style={{ background: m.color }} />
+                    <span className="flex items-center gap-1.5 font-medium text-slate-700">
+                      <span className="h-2 w-2 rounded-full" style={{ background: m.color }} aria-hidden="true" />
                       {m.label}
                     </span>
                     <span className="font-mono text-sm font-extrabold tabular-nums text-slate-800">
-                      {val.toLocaleString()} <span className="text-[10px] font-normal text-slate-400">床</span>
+                      {val.toLocaleString()} <span className="text-[10px] font-normal text-slate-600">床</span>
                     </span>
                   </div>
                   <div className="mt-1 h-1.5 rounded-full bg-slate-100">
@@ -339,7 +389,7 @@
             })}
           </div>
 
-          <footer className="mt-3.5 flex items-center justify-between border-t border-dashed border-slate-200 pt-2.5 text-[11px] text-slate-500">
+          <footer className="mt-3.5 flex items-center justify-between border-t border-dashed border-slate-200 pt-2.5 text-[11px] text-slate-600">
             <span>精神：{h.psychGeneral} 床</span>
             <span>隔離：{h.isolation} 床</span>
             <span>急診觀察：{h.erObs} 床</span>
@@ -353,19 +403,20 @@
       return (
         <div className="fade-up overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
           <table className="w-full min-w-[980px] text-sm">
+            <caption className="sr-only">已選縣市醫院病床規模比較表</caption>
             <thead>
-              <tr className="bg-slate-900 text-[11px] uppercase tracking-wider text-slate-300">
-                <th className="px-4 py-3 text-left font-semibold">縣市 / 行政區</th>
-                <th className="px-3 py-3 text-left font-semibold">醫院名稱</th>
-                <th className="px-3 py-3 text-right font-semibold text-teal-300">總病床數</th>
-                <th className="px-3 py-3 text-right font-semibold">佔比</th>
-                <th className="px-3 py-3 text-right font-semibold">急性一般</th>
-                <th className="px-3 py-3 text-right font-semibold">精神病床</th>
-                <th className="px-3 py-3 text-right font-semibold">加護(ICU)</th>
-                <th className="px-3 py-3 text-right font-semibold">洗腎床</th>
-                <th className="px-3 py-3 text-right font-semibold">隔離床</th>
-                <th className="px-3 py-3 text-right font-semibold">急診觀察</th>
-                <th className="px-4 py-3 text-right font-semibold">呼吸照護</th>
+              <tr className="bg-slate-900 text-[11px] uppercase tracking-wider text-slate-200">
+                <th scope="col" className="px-4 py-3 text-left font-semibold">縣市 / 行政區</th>
+                <th scope="col" className="px-3 py-3 text-left font-semibold">醫院名稱</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold text-teal-300">總病床數</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">佔比</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">急性一般</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">精神病床</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">加護(ICU)</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">洗腎床</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">隔離床</th>
+                <th scope="col" className="px-3 py-3 text-right font-semibold">急診觀察</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">呼吸照護</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -378,7 +429,7 @@
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="font-bold text-slate-900">{h.shortName}</div>
-                      <div className="text-[11px] text-slate-400">{h.name}</div>
+                      <div className="text-[11px] text-slate-600">{h.name}</div>
                     </td>
                     <td className="px-3 py-2.5 text-right font-mono text-base font-black tabular-nums text-teal-700">{h.totalBeds.toLocaleString()}</td>
                     <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-slate-600">{share}%</td>
@@ -476,6 +527,386 @@
       );
     }
 
+    /* ═══════════ 病床類別快速查詢 ═══════════ */
+    const LEVEL_KEYS = ["醫學中心", "區域醫院", "地區醫院", "其他"];
+    const LEVEL_COLOR = { "醫學中心": "#0f766e", "區域醫院": "#0284c7", "地區醫院": "#64748b", "其他": "#a78bfa" };
+    const EMERGENCY_KEYS = ["重度級", "中度級", "一般級"];
+
+    const getLevelKey = (h) => {
+      const l = h.level || "";
+      if (l.includes("醫學中心")) return "醫學中心";
+      if (l.includes("區域")) return "區域醫院";
+      if (l.includes("地區")) return "地區醫院";
+      return "其他";
+    };
+
+    // 負壓隔離病房：衛福部原始資料若有拆分欄位，下列任一欄位名稱存在即自動啟用
+    const NEG_FIELDS = ["negPressure", "negativePressure", "negPressureIsolation", "negativeIsolation"];
+    const readNeg = (h) => {
+      for (const k of NEG_FIELDS) {
+        if (h[k] !== undefined && h[k] !== null && h[k] !== "" && !Number.isNaN(Number(h[k]))) return Number(h[k]);
+      }
+      return null;
+    };
+    const getBedVal = (h, key) => (key === "negPressure" ? (readNeg(h) || 0) : (Number(h[key]) || 0));
+
+    const BED_TYPES = [
+      { key: "totalBeds",      label: "總登記病床",       color: "#0f766e", hint: "全部登記病床（含一般、特殊與其他病床）" },
+      { key: "acuteGeneral",   label: "急性一般病床",     color: "#0d9488", hint: "一般急性病房病床" },
+      { key: "icu",            label: "加護病床 (ICU)",   color: "#e11d48", hint: "含一般加護及燒傷加護病床" },
+      { key: "negPressure",    label: "負壓隔離病房",     color: "#7c3aed", hint: "負壓隔離病床（需資料來源有單獨拆分欄位）", optional: true },
+      { key: "isolation",      label: "隔離病床（含負壓）", color: "#8b5cf6", hint: "正壓／負壓／普通隔離合計，資料來源未拆分" },
+      { key: "dialysis",       label: "洗腎（透析）病床", color: "#f59e0b", hint: "血液／腹膜透析病床" },
+      { key: "erObs",          label: "急診觀察床",       color: "#ea580c", hint: "急診暫留觀察病床" },
+      { key: "rcc",            label: "呼吸照護床",       color: "#0891b2", hint: "呼吸照護（RCC / RCW）病床" },
+      { key: "psychGeneral",   label: "精神一般病床",     color: "#6366f1", hint: "精神科一般病床" },
+      { key: "chronicGeneral", label: "慢性一般病床",     color: "#64748b", hint: "慢性一般病床" },
+      { key: "baby",           label: "嬰兒床",           color: "#db2777", hint: "新生兒／嬰兒病床" },
+    ];
+
+    function Chip({ active, onClick, children, color }) {
+      return (
+        <button
+          type="button"
+          aria-pressed={active}
+          onClick={onClick}
+          className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
+            active ? "border-transparent text-white shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"
+          }`}
+          style={active ? { background: color || "#0f766e" } : undefined}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    function BedTypeExplorer({ pool, cachedCounties, loading, onEnsure }) {
+      const [scope, setScope] = useState("ALL");
+      const [levels, setLevels] = useState([]);
+      const [emerg, setEmerg] = useState([]);
+      const [typeKey, setTypeKey] = useState("isolation");
+      const [q, setQ] = useState("");
+      const deferredQ = useDeferredValue(q);
+      const [showAll, setShowAll] = useState(false);
+
+      const cachedSet = useMemo(() => new Set(cachedCounties), [cachedCounties]);
+      const missingCount = ALL_22_COUNTIES.filter((c) => !cachedSet.has(c)).length;
+      const hasNeg = useMemo(() => pool.some((h) => readNeg(h) !== null), [pool]);
+      const type = BED_TYPES.find((t) => t.key === typeKey) || BED_TYPES[0];
+      const negMissing = typeKey === "negPressure" && !hasNeg;
+
+      const toggleIn = (setter) => (v) => setter((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]));
+
+      const baseList = useMemo(
+        () => pool.filter((h) => (scope === "ALL" || h.county === scope) && (emerg.length === 0 || emerg.includes(h.emergencyLevel))),
+        [pool, scope, emerg]
+      );
+      const scopedList = useMemo(
+        () => (levels.length === 0 ? baseList : baseList.filter((h) => levels.includes(getLevelKey(h)))),
+        [baseList, levels]
+      );
+
+      const sum = (list, key) => list.reduce((s, h) => s + getBedVal(h, key), 0);
+
+      const typeTotals = useMemo(() => {
+        const o = {};
+        BED_TYPES.forEach((t) => { o[t.key] = 0; });
+        for (const h of scopedList) {
+          for (const t of BED_TYPES) o[t.key] += getBedVal(h, t.key);
+        }
+        return o;
+      }, [scopedList]);
+
+      const result = useMemo(() => {
+        const total = sum(scopedList, typeKey);
+        const withBeds = scopedList.filter((h) => getBedVal(h, typeKey) > 0);
+        const byLevel = LEVEL_KEYS.map((k) => {
+          const l = baseList.filter((h) => getLevelKey(h) === k);
+          return { key: k, beds: sum(l, typeKey), hospitals: l.filter((h) => getBedVal(h, typeKey) > 0).length, all: l.length };
+        }).filter((r) => r.all > 0);
+
+        const groups = {};
+        scopedList.forEach((h) => {
+          const g = scope === "ALL" ? h.county : (h.district || "未標示");
+          if (!groups[g]) groups[g] = { name: g, beds: 0, hospitals: 0 };
+          const v = getBedVal(h, typeKey);
+          groups[g].beds += v;
+          if (v > 0) groups[g].hospitals += 1;
+        });
+        const byGroup = Object.values(groups).sort((a, b) => b.beds - a.beds);
+
+        const kw = deferredQ.trim().toLowerCase();
+        const ranking = withBeds
+          .filter((h) => !kw || h.name.toLowerCase().includes(kw) || h.shortName.toLowerCase().includes(kw) || (h.county || "").includes(kw) || (h.district || "").includes(kw))
+          .sort((a, b) => getBedVal(b, typeKey) - getBedVal(a, typeKey));
+        return { total, withBeds: withBeds.length, byLevel, byGroup, ranking };
+      }, [scopedList, baseList, typeKey, scope, deferredQ]);
+
+      const matrix = useMemo(() => {
+        const levelIndex = Object.fromEntries(LEVEL_KEYS.map((k, i) => [k, i]));
+        const rows = BED_TYPES.map((t) => ({ t, cells: LEVEL_KEYS.map(() => 0), total: 0 }));
+        for (const h of baseList) {
+          const li = levelIndex[getLevelKey(h)];
+          for (let r = 0; r < BED_TYPES.length; r++) {
+            const v = getBedVal(h, BED_TYPES[r].key);
+            rows[r].cells[li] += v;
+            rows[r].total += v;
+          }
+        }
+        return rows;
+      }, [baseList]);
+      const activeLevelKeys = LEVEL_KEYS.filter((k, i) => baseList.some((h) => getLevelKey(h) === k));
+
+      const scopeLabel = scope === "ALL" ? "全國" : scope;
+      const maxGroup = Math.max(1, ...result.byGroup.map((g) => g.beds));
+      const maxLevel = Math.max(1, ...result.byLevel.map((g) => g.beds));
+      const shownRank = showAll ? result.ranking : result.ranking.slice(0, 20);
+      const hasFilter = scope !== "ALL" || levels.length > 0 || emerg.length > 0;
+
+      return (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+                <ShieldAlert className="h-5 w-5 text-violet-600" />
+                病床類別快速查詢
+              </h2>
+              <p className="text-xs text-slate-500">選擇範圍（全國／縣市）、醫院層級與病床類別，立即看到總數、分布與醫院排行</p>
+            </div>
+            {hasFilter && (
+              <button type="button" onClick={() => { setScope("ALL"); setLevels([]); setEmerg([]); setQ(""); }}
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                重設條件
+              </button>
+            )}
+          </div>
+
+          {/* 條件列 */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+            <label className="flex items-center gap-2 text-xs font-bold text-slate-500">
+              <MapPin className="h-4 w-4 text-teal-600" />範圍
+              <select
+                value={scope}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  setScope(v); setShowAll(false);
+                  if (v !== "ALL" && !cachedSet.has(v)) onEnsure([v]);
+                }}
+                className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="ALL">全國（22 縣市）</option>
+                {COUNTY_GROUPS.map((g) => (
+                  <optgroup key={g.region} label={g.region}>
+                    {g.items.map((c) => <option key={c} value={c}>{c}{cachedSet.has(c) ? "" : "（尚未載入）"}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-xs font-bold text-slate-500">醫院層級</span>
+              {["醫學中心", "區域醫院", "地區醫院"].map((k) => (
+                <Chip key={k} active={levels.includes(k)} color={LEVEL_COLOR[k]} onClick={() => { toggleIn(setLevels)(k); setShowAll(false); }}>{k}</Chip>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-xs font-bold text-slate-500">急救責任級</span>
+              {EMERGENCY_KEYS.map((k) => (
+                <Chip key={k} active={emerg.includes(k)} color="#e11d48" onClick={() => { toggleIn(setEmerg)(k); setShowAll(false); }}>{k}</Chip>
+              ))}
+            </div>
+          </div>
+
+          {scope === "ALL" && missingCount > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <span className="font-bold">目前僅載入 {22 - missingCount}/22 縣市，「全國」數字尚不完整。</span>
+              <button type="button" disabled={loading} onClick={() => onEnsure(ALL_22_COUNTIES)}
+                className="rounded-md bg-amber-400 px-2.5 py-1 font-black text-slate-950 hover:bg-amber-300 disabled:opacity-60">
+                {loading ? "載入中…" : `載入其餘 ${missingCount} 縣市`}
+              </button>
+            </div>
+          )}
+
+          {/* 病床類別快速鈕 */}
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+            {BED_TYPES.map((t) => {
+              const active = t.key === typeKey;
+              const unavailable = t.optional && !hasNeg;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  aria-pressed={active}
+                  title={t.hint}
+                  onClick={() => { setTypeKey(t.key); setShowAll(false); }}
+                  className={`rounded-xl border px-3 py-2 text-left transition ${
+                    active ? "border-transparent text-white shadow-md" : "border-slate-200 bg-white hover:border-slate-400"
+                  } ${unavailable && !active ? "opacity-60" : ""}`}
+                  style={active ? { background: t.color } : undefined}
+                >
+                  <div className={`flex items-center gap-1.5 text-[11px] font-bold ${active ? "text-white/95" : "text-slate-600"}`}>
+                    {!active && <span className="h-2 w-2 rounded-full" style={{ background: t.color }} aria-hidden="true" />}
+                    {t.label}
+                  </div>
+                  <div className="font-mono text-lg font-extrabold tabular-nums">
+                    {unavailable ? "—" : typeTotals[t.key].toLocaleString()}
+                    {!unavailable && <span className={`ml-1 text-[10px] font-bold ${active ? "text-white/90" : "text-slate-600"}`}>床</span>}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {negMissing ? (
+            <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-900">
+              <p className="font-extrabold">目前資料來源沒有「負壓隔離病房」的單獨欄位</p>
+              <p className="mt-1 text-xs leading-relaxed">
+                現有資料只提供「隔離病床」合計（正壓／負壓／普通隔離合併計算），無法精確拆出負壓床數。
+                若日後資料檔加入 <code className="rounded bg-white px-1">negPressure</code> 欄位，此項目會自動啟用。
+              </p>
+              <button type="button" onClick={() => setTypeKey("isolation")} className="mt-2 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-violet-700">
+                改查「隔離病床（含負壓）」
+              </button>
+            </div>
+          ) : (
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {/* 總數 + 層級分布 */}
+              <div className="rounded-xl border border-slate-200 p-4">
+                <div className="text-xs font-bold text-slate-500">
+                  {scopeLabel}{levels.length ? `・${levels.join("／")}` : ""}{emerg.length ? `・${emerg.join("／")}` : ""}
+                </div>
+                <div className="mt-0.5 text-sm font-extrabold" style={{ color: type.color }}>{type.label}</div>
+                <div className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-mono text-4xl font-black tabular-nums text-slate-900">{result.total.toLocaleString()}</span>
+                  <span className="text-sm font-bold text-slate-500">床</span>
+                </div>
+                <div className="mt-1 text-xs text-slate-500">
+                  分布於 <b className="text-slate-700">{result.withBeds}</b> 家院區（範圍內共 {scopedList.length} 家院區）
+                  {typeKey === "isolation" && !hasNeg && <span className="block text-violet-600">※ 含正壓／負壓／普通隔離，未拆分</span>}
+                </div>
+
+                <div className="mt-4 space-y-2.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">依醫院層級</div>
+                  {result.byLevel.map((r) => {
+                    const dim = levels.length > 0 && !levels.includes(r.key);
+                    return (
+                      <div key={r.key} className={dim ? "opacity-40" : ""}>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-slate-700">{r.key}</span>
+                          <span className="font-mono font-extrabold tabular-nums text-slate-700">{r.beds.toLocaleString()} 床 <span className="font-sans font-medium text-slate-400">· {r.hospitals} 家</span></span>
+                        </div>
+                        <div className="mt-1 h-2 rounded-full bg-slate-100">
+                          <div className="bar-fill h-full rounded-full" style={{ width: `${(r.beds / maxLevel) * 100}%`, background: LEVEL_COLOR[r.key] }} />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 縣市／鄉鎮分布 */}
+              <div className="rounded-xl border border-slate-200 p-4">
+                <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  {scope === "ALL" ? "各縣市分布" : `${scope} 各鄉鎮市區分布`}
+                </div>
+                <ol className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
+                  {result.byGroup.filter((g) => g.beds > 0).length === 0 && <li className="text-xs text-slate-400">此條件下沒有符合的病床</li>}
+                  {result.byGroup.filter((g) => g.beds > 0).map((g, i) => (
+                    <li key={g.name} className="flex items-center gap-2.5">
+                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-black ${i < 3 ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500"}`}>{i + 1}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="truncate font-bold text-slate-700">{g.name}</span>
+                          <span className="font-mono font-extrabold tabular-nums text-slate-700">{g.beds.toLocaleString()} <span className="font-sans font-medium text-slate-400">· {g.hospitals} 家</span></span>
+                        </div>
+                        <div className="mt-0.5 h-1.5 rounded-full bg-slate-100">
+                          <div className="bar-fill h-full rounded-full" style={{ width: `${(g.beds / maxGroup) * 100}%`, background: type.color }} />
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* 醫院排行 */}
+              <div className="rounded-xl border border-slate-200 p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">醫院排行（{result.ranking.length} 家）</div>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-500" />
+                    <label htmlFor="explorer-search" className="sr-only">搜尋排行榜醫院</label>
+                    <input id="explorer-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜尋醫院"
+                      className="w-32 rounded-md border border-slate-200 py-1 pl-6 pr-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  </div>
+                </div>
+                <ol className="max-h-[300px] space-y-1.5 overflow-y-auto pr-1">
+                  {shownRank.length === 0 && <li className="text-xs text-slate-400">沒有符合的醫院</li>}
+                  {shownRank.map((h, i) => (
+                    <li key={h.id} className="flex items-center gap-2 text-xs">
+                      <span className="w-5 shrink-0 text-right font-mono text-slate-400">{i + 1}</span>
+                      <span className="min-w-0 flex-1 truncate">
+                        <span className="font-bold text-slate-800">{h.shortName}</span>
+                        <span className="ml-1 text-[10px] text-slate-400">{h.county}{h.district ? ` ${h.district}` : ""}・{getLevelKey(h)}</span>
+                      </span>
+                      <span className="shrink-0 font-mono font-extrabold tabular-nums" style={{ color: type.color }}>{getBedVal(h, typeKey).toLocaleString()}</span>
+                    </li>
+                  ))}
+                </ol>
+                {result.ranking.length > 20 && (
+                  <button type="button" onClick={() => setShowAll((s) => !s)} className="mt-2 w-full rounded-md bg-slate-50 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                    {showAll ? "收合" : `顯示全部 ${result.ranking.length} 家`}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 全類別 × 層級總覽 */}
+          <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[520px] text-sm">
+              <caption className="bg-slate-50 px-3 py-2 text-left text-xs font-bold text-slate-600">
+                {scopeLabel}{emerg.length ? `・${emerg.join("／")}` : ""}｜各類病床 × 醫院層級總覽（點選列可切換上方查詢）
+              </caption>
+              <thead>
+                <tr className="border-y border-slate-200 bg-white text-xs text-slate-600">
+                  <th scope="col" className="px-3 py-2 text-left font-semibold">病床類別</th>
+                  {activeLevelKeys.map((k) => <th scope="col" key={k} className="px-3 py-2 text-right font-semibold">{k}</th>)}
+                  <th scope="col" className="px-3 py-2 text-right font-semibold">合計</th>
+                </tr>
+              </thead>
+              <tbody>
+                {matrix.map(({ t, cells, total }) => {
+                  const unavailable = t.optional && !hasNeg;
+                  const isActive = t.key === typeKey;
+                  return (
+                    <tr key={t.key}
+                      className={`border-b border-slate-100 transition hover:bg-teal-50/50 ${isActive ? "bg-teal-50" : ""}`}>
+                      <th scope="row" className="px-3 py-1.5 text-left font-bold text-slate-700">
+                        <button
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => { setTypeKey(t.key); setShowAll(false); }}
+                          className="flex w-full items-center text-left rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                        >
+                          <span className="mr-1.5 inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: t.color }} aria-hidden="true" />
+                          {t.label}
+                        </button>
+                      </th>
+                      {LEVEL_KEYS.map((k, i) => activeLevelKeys.includes(k) && (
+                        <td key={k} className="px-3 py-1.5 text-right font-mono tabular-nums text-slate-700">{unavailable ? "—" : cells[i].toLocaleString()}</td>
+                      ))}
+                      <td className="px-3 py-1.5 text-right font-mono font-extrabold tabular-nums text-slate-900">{unavailable ? "—" : total.toLocaleString()}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
+    }
+
     function App() {
       const cacheRef = useRef(null);
       if (cacheRef.current === null) {
@@ -494,6 +925,7 @@
       const [sortBy, setSortBy] = useState("totalBeds");
       const [viewMode, setViewMode] = useState("grid");
       const [search, setSearch] = useState("");
+      const deferredSearch = useDeferredValue(search);
       const [loading, setLoading] = useState(false);
       const [loadingProgress, setLoadingProgress] = useState("");
       const [dataSourceMode, setDataSourceMode] = useState(STATIC_DATA ? "static" : "official");
@@ -551,7 +983,10 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 25000);
             try {
-              const res = await fetch(`${WORKER_URL}/?county=${encodeURIComponent(county)}&offset=${offset}&limit=40&_t=${Date.now()}`, { signal: controller.signal });
+              const res = await fetch(
+                `${WORKER_URL}/?county=${encodeURIComponent(county)}&offset=${offset}&limit=40`,
+                { signal: controller.signal, cache: forceRefresh ? "reload" : "default" }
+              );
               if (!res.ok) {
                 let detail = "";
                 try { detail = (await res.json()).error || ""; } catch (_) {}
@@ -631,23 +1066,19 @@
       }, [syncCountiesData]);
 
       const toggleCounty = (countyName) => {
-        setSelectedCounties((prev) => {
-          const exists = prev.includes(countyName);
-          const next = exists ? prev.filter((c) => c !== countyName) : [...prev, countyName];
-          syncCountiesData(next, false);
-          return next;
-        });
+        const exists = selectedCounties.includes(countyName);
+        const next = exists ? selectedCounties.filter((c) => c !== countyName) : [...selectedCounties, countyName];
+        setSelectedCounties(next);
+        syncCountiesData(next, false);
       };
 
       const toggleRegionGroup = (groupItems) => {
-        setSelectedCounties((prev) => {
-          const allSelected = groupItems.every((c) => prev.includes(c));
-          const next = allSelected
-            ? prev.filter((c) => !groupItems.includes(c))
-            : Array.from(new Set([...prev, ...groupItems]));
-          syncCountiesData(next, false);
-          return next;
-        });
+        const allSelected = groupItems.every((c) => selectedCounties.includes(c));
+        const next = allSelected
+          ? selectedCounties.filter((c) => !groupItems.includes(c))
+          : Array.from(new Set([...selectedCounties, ...groupItems]));
+        setSelectedCounties(next);
+        syncCountiesData(next, false);
       };
 
       const selectAllCounties = () => {
@@ -667,8 +1098,8 @@
         const normalizedSelected = new Set(selectedCounties.map(normCounty));
         let list = hospitals.filter((h) => normalizedSelected.has(normCounty(h.county)));
 
-        if (search.trim()) {
-          const q = search.trim().toLowerCase();
+        if (deferredSearch.trim()) {
+          const q = deferredSearch.trim().toLowerCase();
           list = list.filter(
             (h) =>
               h.name.toLowerCase().includes(q) ||
@@ -680,7 +1111,7 @@
 
         list.sort((a, b) => (b[sortBy] || 0) - (a[sortBy] || 0));
         return list;
-      }, [hospitals, selectedCounties, search, sortBy]);
+      }, [hospitals, selectedCounties, deferredSearch, sortBy]);
 
       const stats = useMemo(() => {
         const totalBeds = filtered.reduce((s, h) => s + h.totalBeds, 0);
@@ -692,6 +1123,21 @@
         return { totalBeds, acuteGeneral, icu, dialysis, isolation, topHospital };
       }, [filtered]);
 
+      // 病床類別查詢使用的資料池：所有已載入縣市（不受上方勾選影響）
+      const cachedCounties = useMemo(
+        () => ALL_22_COUNTIES.filter((c) => cacheRef.current[c]),
+        [hospitals, loading]
+      );
+      const allPool = useMemo(
+        () => ALL_22_COUNTIES.flatMap((c) => cacheRef.current[c] || []),
+        [hospitals, loading]
+      );
+      const ensureCounties = (list) => {
+        const next = Array.from(new Set([...selectedCounties, ...list]));
+        setSelectedCounties(next);
+        syncCountiesData(next, false);
+      };
+
       const dropdownLabel = useMemo(() => {
         if (selectedCounties.length === 0) return "請勾選要比較的縣市…";
         if (selectedCounties.length === ALL_22_COUNTIES.length) return "全台 22 縣市（全部已選）";
@@ -701,7 +1147,7 @@
 
       const seg = (active) =>
         `inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold transition ${
-          active ? "bg-teal-600 text-white" : "bg-white text-slate-600 hover:bg-slate-50"
+          active ? "bg-teal-700 text-white" : "bg-white text-slate-700 hover:bg-slate-50"
         }`;
 
       return (
@@ -722,10 +1168,10 @@
                       {dataSourceMode === "live" ? "LIVE API 全台已連動" : dataSourceMode === "static" ? "衛福部病床資料（離線檔）" : "衛福部官方病床資料"}
                     </span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-slate-400">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-slate-300">
                     <span>資料基準：{lastSyncTime}</span>
-                    <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-bold text-slate-200">🔖 {SITE_VERSION}｜網站更新 {SITE_UPDATED}</span>
-                    <a href={MOHW_PORTAL_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-teal-300 hover:underline">
+                    <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-bold text-slate-100">🔖 {SITE_VERSION}｜網站更新 {SITE_UPDATED}</span>
+                    <a href={MOHW_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-teal-300 hover:underline">
                       來源：衛福部醫院評鑑資訊專區 (openinfo.mohw.gov.tw) <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
@@ -785,28 +1231,32 @@
               />
             </section>
 
+            <BedTypeExplorer pool={allPool} cachedCounties={cachedCounties} loading={loading} onEnsure={ensureCounties} />
+
             <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
               <div className="flex flex-wrap items-center gap-2.5">
-                <div className="relative" ref={dropdownRef}>
+                <div className="relative" ref={dropdownRef} onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}>
                   <button
                     type="button"
+                    aria-expanded={dropdownOpen}
+                    aria-controls="county-picker-panel"
                     onClick={() => setDropdownOpen((o) => !o)}
                     className="inline-flex min-w-[260px] items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-800 transition hover:border-teal-500 hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <span className="flex items-center gap-2 truncate">
-                      <MapPin className="h-4 w-4 shrink-0 text-teal-600" />
+                      <MapPin className="h-4 w-4 shrink-0 text-teal-700" />
                       <span className="truncate">{dropdownLabel}</span>
                     </span>
-                    <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-slate-600 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   {dropdownOpen && (
-                    <div className="absolute left-0 top-full z-40 mt-2 w-[340px] sm:w-[440px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
+                    <div id="county-picker-panel" role="region" aria-label="縣市篩選選單" className="absolute left-0 top-full z-40 mt-2 w-[340px] sm:w-[440px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
                       <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
                         <span className="text-xs font-extrabold text-slate-700">勾選縣市進行跨區比較（已選 {selectedCounties.length} / 22）</span>
                         <div className="flex items-center gap-2">
-                          <button type="button" onClick={selectAllCounties} className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700 hover:bg-teal-100">全選全台</button>
-                          <button type="button" onClick={clearAllCounties} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200">清空</button>
+                          <button type="button" onClick={selectAllCounties} className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800 hover:bg-teal-100">全選全台</button>
+                          <button type="button" onClick={clearAllCounties} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200">清空</button>
                         </div>
                       </div>
 
@@ -816,8 +1266,8 @@
                           return (
                             <div key={group.region}>
                               <div className="mb-1.5 flex items-center justify-between">
-                                <span className="text-[11px] font-extrabold tracking-wider text-slate-400">{group.region}</span>
-                                <button type="button" onClick={() => toggleRegionGroup(group.items)} className="text-[11px] font-bold text-teal-600 hover:underline">
+                                <span className="text-[11px] font-extrabold tracking-wider text-slate-600">{group.region}</span>
+                                <button type="button" onClick={() => toggleRegionGroup(group.items)} className="text-[11px] font-bold text-teal-700 hover:underline">
                                   {allGroupChecked ? "取消該區" : "勾選整區"}
                                 </button>
                               </div>
@@ -828,12 +1278,14 @@
                                     <button
                                       key={county}
                                       type="button"
+                                      role="checkbox"
+                                      aria-checked={checked}
                                       onClick={() => toggleCounty(county)}
                                       className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
-                                        checked ? "border-teal-600 bg-teal-600 text-white shadow-sm" : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                                        checked ? "border-teal-700 bg-teal-700 text-white shadow-sm" : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
                                       }`}
                                     >
-                                      <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${checked ? "border-white bg-white text-teal-700" : "border-slate-300 bg-white"}`}>
+                                      <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${checked ? "border-white bg-white text-teal-700" : "border-slate-300 bg-white"}`} aria-hidden="true">
                                         {checked && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
                                       </span>
                                       <span className="truncate">{county}</span>
@@ -878,33 +1330,40 @@
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                  <label htmlFor="hospital-search" className="sr-only">搜尋醫院、縣市或鄉鎮</label>
                   <input
-                    type="text"
+                    id="hospital-search"
+                    type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="搜尋醫院、縣市或鄉鎮…"
-                    className="w-44 rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-44 rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <ArrowUpDown className="h-4 w-4 text-slate-400" />
-                  <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <ArrowUpDown className="h-4 w-4 text-slate-500" />
+                  <label htmlFor="hospital-sort" className="sr-only">排序方式</label>
+                  <select id="hospital-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
                     <option value="totalBeds">總病床數 高 → 低</option>
                     <option value="acuteGeneral">急性一般床 高 → 低</option>
                     <option value="icu">加護病床 高 → 低</option>
                     <option value="dialysis">洗腎病床 高 → 低</option>
+                    <option value="isolation">隔離病床 高 → 低</option>
+                    <option value="erObs">急診觀察床 高 → 低</option>
+                    <option value="rcc">呼吸照護床 高 → 低</option>
                   </select>
                 </div>
 
-                <div className="flex overflow-hidden rounded-lg ring-1 ring-slate-200">
-                  <button onClick={() => setViewMode("grid")} className={seg(viewMode === "grid")}><LayoutGrid className="h-4 w-4" />卡片視圖</button>
-                  <button onClick={() => setViewMode("table")} className={seg(viewMode === "table")}><Table2 className="h-4 w-4" />比較表格</button>
+                <div className="flex overflow-hidden rounded-lg ring-1 ring-slate-200" role="group" aria-label="檢視模式切換">
+                  <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className={seg(viewMode === "grid")}><LayoutGrid className="h-4 w-4" />卡片視圖</button>
+                  <button type="button" aria-pressed={viewMode === "table"} onClick={() => setViewMode("table")} className={seg(viewMode === "table")}><Table2 className="h-4 w-4" />比較表格</button>
                 </div>
               </div>
             </section>
 
+            <h2 className="sr-only">醫院病床明細列表</h2>
             {filtered.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-14 text-center text-sm text-slate-500">
                 <CheckCircle2 className="mx-auto mb-2 h-9 w-9 text-teal-500" />
@@ -980,11 +1439,11 @@
               </div>
             </section>
 
-            <footer className="space-y-1.5 pb-24 pt-3 text-center text-xs text-slate-500">
-              <p className="font-bold text-slate-600">網站版本 {SITE_VERSION}　｜　網站更新日期 {SITE_UPDATED}　｜　資料基準 {lastSyncTime}</p>
-              <p className="font-semibold text-slate-600">© 2026 全國醫院病床規模整合監控中心 ｜ 版權所有 · All Rights Reserved</p>
-              <p className="text-slate-400">
-                資料來源：衛生福利部醫院評鑑資訊專區（<a href={MOHW_PORTAL_URL} target="_blank" rel="noreferrer" className="text-teal-700 hover:underline">openinfo.mohw.gov.tw</a>）公開數據整合呈現，實際即時空床與收治狀況請以各醫療院所現場公告為準。
+            <footer className="space-y-1.5 pb-24 pt-3 text-center text-xs text-slate-600">
+              <p className="font-bold text-slate-700">網站版本 {SITE_VERSION}　｜　網站更新日期 {SITE_UPDATED}　｜　資料基準 {lastSyncTime}</p>
+              <p className="font-semibold text-slate-700">© 2026 全國醫院病床規模整合監控中心 ｜ 版權所有 · All Rights Reserved</p>
+              <p className="text-slate-600">
+                資料來源：衛生福利部醫院評鑑資訊專區（<a href={MOHW_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline hover:text-teal-900">openinfo.mohw.gov.tw</a>）公開數據整合呈現，實際即時空床與收治狀況請以各醫療院所現場公告為準。
               </p>
             </footer>
           </main>
@@ -1009,6 +1468,12 @@
 
     const root = ReactDOM.createRoot(document.getElementById("root"));
     root.render(<App />);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

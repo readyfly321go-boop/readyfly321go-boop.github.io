@@ -210,7 +210,11 @@ def main():
             if i % 20 == 0 or i == len(todo):
                 print(f"  進度 {i}/{len(todo)}（失敗 {len(failed)}）")
 
-    hospitals.sort(key=lambda h: h["totalBeds"], reverse=True)
+    # 依 id 去重，保留較晚或床數較完整者
+    deduped = {}
+    for h in hospitals:
+        deduped[h["id"]] = h
+    hospitals = sorted(deduped.values(), key=lambda h: h["totalBeds"], reverse=True)
 
     payload = {
         "source": "衛生福利部醫院評鑑資訊專區 (C01+C02)",
@@ -222,6 +226,9 @@ def main():
         f.write("window.HOSPITAL_DATA = ")
         json.dump(payload, f, ensure_ascii=False)
         f.write(";\n")
+
+    with open("hospitals-data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False)
 
     print(f"\n完成：{len(hospitals)} 筆已寫入 hospitals-data.js")
     if failed:
